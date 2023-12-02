@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync
+      - name: Lint Python with ruff
+        run: uv run ruff check .
+      - name: Lint BigQuery SQL with sqlfluff
+        run: uv run sqlfluff lint 01_sql_basics_and_joins 02_ctes_and_window_functions 03_bigquery_types_arrays_structs 04_partitioning_clustering_views 05_stored_procedures_udfs_scripting 06_analytics_case_studies
+      - name: Run SQL execution and parse tests
+        run: uv run pytest -v
