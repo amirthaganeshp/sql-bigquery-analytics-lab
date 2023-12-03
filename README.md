@@ -6,6 +6,7 @@ Basic-to-advanced SQL and Google BigQuery SQL reference covering analytical quer
 
 | Module | Concepts Covered |
 |---|---|
+| `00_sql_commands_basics` | SQL execution order, BigQuery functions (`SAFE_DIVIDE`, `UNNEST`), `bq` CLI & `sqlfluff` cheat sheet |
 | `01_sql_basics_and_joins` | Filtering, `GROUP BY`/`HAVING`, `SAFE_DIVIDE`, joins, `QUALIFY` |
 | `02_ctes_and_window_functions` | `ROW_NUMBER`/`RANK`/`DENSE_RANK`, rolling frames, `LAG`/`LEAD`, recursive CTEs |
 | `03_bigquery_types_arrays_structs` | `STRUCT`, `ARRAY`, `UNNEST`, `ARRAY_AGG`, `JSON_VALUE`, `SAFE_CAST` |
