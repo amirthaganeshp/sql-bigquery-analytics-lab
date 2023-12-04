@@ -1,0 +1,5 @@
+customer_id,segment,signup_date
+c1,enterprise,2023-01-02
+c2,smb,2023-01-15
+c3,smb,2023-02-01
+c4,startup,2023-02-10

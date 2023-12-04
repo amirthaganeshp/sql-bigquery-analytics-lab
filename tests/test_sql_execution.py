@@ -149,3 +149,25 @@ def test_case_studies_cohort_session_rfm(db: duckdb.DuckDBPyConnection):
     )
     rfm_rows = db.execute(rfm_sql).fetchall()
     assert len(rfm_rows) == 2
+
+
+def test_basics_demo_and_query_template(db: duckdb.DuckDBPyConnection):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "sql_demo", REPO_ROOT / "00_sql_commands_basics/demo_walkthrough.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    out = mod.run_demo()
+    assert [r[0] for r in out["completed_high_orders"]] == [105, 102, 101]
+    assert out["customer_summary"][-1] == ("c3", "smb", 0, 0.0, "No Orders")
+
+    tmpl_sql = _bq_to_duckdb(
+        (REPO_ROOT / "00_sql_commands_basics/query_template.sql").read_text()
+    )
+    tmpl_rows = db.execute(tmpl_sql).fetchall()
+    assert tmpl_rows[0][0] == "c2"
+    assert tmpl_rows[-1] == ("c3", "smb", 0, 0.0, 3)
