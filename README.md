@@ -2,6 +2,8 @@
 
 Basic-to-advanced SQL and Google BigQuery SQL reference covering analytical queries, nested types, storage optimization, scripting, stored procedures, UDFs, and real-world analytics case studies.
 
+**Live Interactive Visual Lab:** https://amirthaganeshp.github.io/sql-bigquery-analytics-lab/
+
 ## Modules
 
 | Module | Concepts Covered |

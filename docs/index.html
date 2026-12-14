@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL &amp; BigQuery Analytics Lab | Visual Explorer</title>
+  <meta name="description" content="Interactive visual explorer for SQL execution order, BigQuery QUALIFY & window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG), ARRAY/STRUCT UNNEST, and Partitioning cost savings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="brand-title">SQL &amp; BigQuery Lab</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/sql-bigquery-analytics-lab" target="_blank" rel="noopener">GitHub Repo →</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Google BigQuery SQL · Window Functions · DuckDB Verified</p>
+      <h1>SQL &amp; BigQuery Analytics Visually Explained</h1>
+      <p class="lead">
+        Interactive companion covering SQL logical execution order, <code>ROW_NUMBER</code> vs <code>RANK</code> vs <code>DENSE_RANK</code> vs <code>LAG</code>, BigQuery <code>QUALIFY</code>, <code>ARRAY</code>/<code>STRUCT</code> <code>UNNEST</code>, and Partitioning + Clustering bytes scanned savings.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head">
+        <h2>0. SQL Logical Execution Order (Click Any Clause)</h2>
+        <p>You write <code>SELECT</code> first, but BigQuery executes <code>FROM → WHERE → GROUP BY → WINDOW → SELECT → QUALIFY → ORDER BY → LIMIT</code>.</p>
+      </div>
+      <div id="execOrder" class="exec-row"></div>
+      <div id="execNote" class="meta-bar"></div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>1. Window Functions Live Simulator</h2>
+            <p>Toggle Partitioning or Top-1 <code>QUALIFY</code> filter to watch ties behave across <code>ROW_NUMBER</code>, <code>RANK</code>, and <code>DENSE_RANK</code>.</p>
+          </div>
+          <div id="winTabs" class="seg-buttons"></div>
+        </div>
+        <div id="winTableWrap"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>2. BigQuery Storage: Partition + Cluster Cost Saver</h2>
+            <p>Toggle optimizations to compare bytes scanned for 1 TB of daily logs when filtering 1 customer over 7 days.</p>
+          </div>
+          <div id="partTabs" class="seg-buttons"></div>
+        </div>
+        <div id="partStats" class="card" style="margin-top:8px;"></div>
+        <div id="unnestBox" class="card" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <div class="sec-head">
+        <h2>3. All 7 SQL &amp; BigQuery Modules (Linted w/ <code>sqlfluff</code> + Verified in DuckDB)</h2>
+      </div>
+      <div id="modGrid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built from <a href="https://github.com/amirthaganeshp/sql-bigquery-analytics-lab" target="_blank" rel="noopener">sql-bigquery-analytics-lab</a> · Amirtha Ganesh Pugazhendhi</span>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
