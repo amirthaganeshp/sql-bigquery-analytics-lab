@@ -76,6 +76,7 @@ function renderPart() {
   document.getElementById('unnestBox').innerHTML = `<strong>BigQuery ARRAY / STRUCT UNNEST:</strong> <code>SELECT order_id, item.sku FROM orders, UNNEST(line_items) AS item</code> flattens nested arrays with zero external ETL joins.`;
 }
 
+const REPO = 'https://github.com/amirthaganeshp/sql-bigquery-analytics-lab/tree/main';
 const MODS = [
   ['00_sql_commands_basics', 'Execution order, bq CLI, demo_walkthrough.py, template'],
   ['01_sql_basics_and_joins', 'SAFE_DIVIDE, LEFT/INNER joins & QUALIFY'],
@@ -85,7 +86,7 @@ const MODS = [
   ['05_stored_procedures_udfs_scripting', 'Procedures, SCD1/SCD2 MERGE, Dynamic SQL, UDFs'],
   ['06_analytics_case_studies', 'Cohort retention, 30-min sessionization, funnel, RFM'],
 ];
-document.getElementById('modGrid').innerHTML = MODS.map(([m, d]) => `<div class="card"><strong>${m}</strong><span>${d}</span></div>`).join('');
+document.getElementById('modGrid').innerHTML = MODS.map(([m, d]) => `<a class="card" href="${REPO}/${m}" target="_blank" rel="noopener"><strong>${m} ↗</strong><span>${d}</span></a>`).join('');
 
 renderExec();
 renderWin();
