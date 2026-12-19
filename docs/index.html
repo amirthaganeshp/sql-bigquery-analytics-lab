@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SQL &amp; BigQuery Analytics Lab | Visual Explorer</title>
-  <meta name="description" content="Interactive visual explorer for SQL execution order, joins & QUALIFY, ROW_NUMBER/RANK/DENSE_RANK, UNNEST, Partitioning & Clustering bytes saved, SCD MERGE, and 30-min sessionization.">
+  <title>SQL &amp; BigQuery Analytics Lab | Interactive Execution &amp; Public BQ Datasets</title>
+  <meta name="description" content="Interactive visual SQL execution order table, Core SQL (CRUD, Joins, Types, Constraints), BigQuery vs OLTP, copy-paste bigquery-public-data queries, Window functions, Partition+Cluster cost & sessionization.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215">
+  <link rel="stylesheet" href="style.css?v=20261219">
   <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
 </head>
 <body>
@@ -28,36 +28,65 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Google BigQuery SQL · DuckDB Verified · Visual Markdown Curriculum</p>
+      <p class="eyebrow">Core SQL (CRUD, Joins, Constraints) · BigQuery OLAP · Copy-Paste Public Queries</p>
       <h1>SQL &amp; BigQuery Analytics Visually Explained</h1>
       <p class="lead">
-        Interactive visual explorer covering SQL logical execution order, <code>ROW_NUMBER</code> vs <code>RANK</code> vs <code>DENSE_RANK</code>, BigQuery <code>QUALIFY</code>, <code>PARTITION BY</code> + <code>CLUSTER BY</code> cost savings, <code>JOIN</code> &amp; <code>MERGE</code> SCD logic, and <strong>30-minute Sessionization (`LAG → SUM`)</strong>—backed by 19 segmented Markdown guides.
+        Watch <strong>SQL Logical Execution Order</strong> transform a live table step-by-step, compare <strong>Traditional OLTP vs Google BigQuery OLAP</strong>, explore <strong>CRUD / Joins / Constraints</strong>, and copy-paste real <strong><code>bigquery-public-data</code></strong> queries.
       </p>
       <div class="chap-pills">
-        <a href="#ch0">0. Execution Order</a>
-        <a href="#ch1">1. Window Rank &amp; QUALIFY</a>
-        <a href="#ch2">2. Partition + Cluster Cost</a>
-        <a href="#ch3">3. Joins, MERGE &amp; UNNEST</a>
-        <a href="#ch4">4. 30-Min Sessionization</a>
-        <a href="#chMods">All 7 Markdown Guides</a>
+        <a href="#ch0">0. Live Execution Order Table</a>
+        <a href="#chCore">1. Core SQL &amp; BigQuery vs SQL</a>
+        <a href="#ch1">2. Window Rank &amp; Partition Cost</a>
+        <a href="#ch3">3. Joins, MERGE &amp; Sessionization</a>
+        <a href="#chBqPub">4. Copy-Paste Public BQ Queries</a>
+        <a href="#chMods">5. Markdown Handbooks</a>
       </div>
     </section>
 
     <section id="ch0" class="panel section">
       <div class="sec-head">
-        <h2>0. SQL Logical Execution Order (Click Any Clause)</h2>
-        <p>You write <code>SELECT</code> first, but BigQuery executes <code>FROM → WHERE → GROUP BY → HAVING → WINDOW → QUALIFY → SELECT → ORDER → LIMIT</code>.</p>
+        <h2>0. SQL Logical Execution Order — Live Step-by-Step Table Simulator</h2>
+        <p>Click any clause OR change <code>WHERE</code> / <code>HAVING</code> / <code>LIMIT</code> values below to watch the live table rows &amp; values change at each step!</p>
       </div>
-      <div id="execOrder" class="exec-row"></div>
-      <div id="execNote" class="meta-bar"></div>
+      <div class="inline-controls">
+        <label>WHERE status =
+          <select id="exWhere">
+            <option value="Active" selected>'Active' only</option>
+            <option value="ALL">ALL (no filter)</option>
+          </select>
+        </label>
+        <label>HAVING emp_count &gt;= <strong id="exHavVal">2</strong> <input id="exHav" type="range" min="1" max="3" step="1" value="2"></label>
+        <label>LIMIT <strong id="exLimVal">3</strong> <input id="exLim" type="range" min="1" max="4" step="1" value="3"></label>
+      </div>
+      <div id="execOrder" class="exec-row" style="margin-bottom:10px;"></div>
+      <div id="execNote" class="meta-bar" style="margin-bottom:10px;"></div>
+      <div class="two-col">
+        <pre id="execSql" class="term"></pre>
+        <div id="execTableWrap"></div>
+      </div>
+    </section>
+
+    <section id="chCore" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>1. Core SQL Concepts (CRUD, Joins, Constraints) &amp; BigQuery Fundamentals</h2>
+          <p>Switch topics to explore SQL's 4 CRUD actions, Primary/Foreign Key Joins, Types &amp; Constraints, and BigQuery vs Traditional SQL.</p>
+        </div>
+        <div id="coreTabs" class="seg-buttons"></div>
+      </div>
+      <div id="coreSvg" class="chart-wrap" style="margin-bottom:10px;"></div>
+      <div class="two-col">
+        <pre id="coreCode" class="term"></pre>
+        <div id="coreGrid" class="card-grid"></div>
+      </div>
     </section>
 
     <section class="section two-col">
       <div id="ch1" class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>1. Window Functions Live Simulator</h2>
-            <p>Toggle Partitioning or Top-1 <code>QUALIFY</code> to compare ties across <code>ROW_NUMBER</code>, <code>RANK</code>, and <code>DENSE_RANK</code>.</p>
+            <h2>2A. Window Functions Live Simulator</h2>
+            <p>Toggle Partitioning or Top-1 <code>QUALIFY</code> across <code>ROW_NUMBER</code>, <code>RANK</code>, and <code>DENSE_RANK</code>.</p>
           </div>
           <div id="winTabs" class="seg-buttons"></div>
         </div>
@@ -67,7 +96,7 @@
       <div id="ch2" class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>2. BigQuery Storage: Partition + Cluster Cost Saver</h2>
+            <h2>2B. BigQuery Storage: Partition + Cluster Cost Saver</h2>
             <p>Compare bytes scanned across 1 TB of daily logs when filtering 1 customer over 7 days.</p>
           </div>
           <div id="partTabs" class="seg-buttons"></div>
@@ -81,15 +110,17 @@
     <section class="section two-col">
       <div id="ch3" class="panel">
         <div class="sec-head">
-          <h2>3. Relational Joins (`INNER`, `LEFT`, Anti-Join) &amp; `MERGE` SCD</h2>
-          <p>Select a join or upsert mode to inspect which keys survive and how Slowly Changing Dimensions update target rows.</p>
+          <h2>3A. Relational Joins (<code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>FULL</code>, Anti) &amp; <code>MERGE</code></h2>
+          <p>Select a join or upsert mode to inspect which keys survive cleanly.</p>
         </div>
         <div class="inline-controls">
           <select id="joinMode">
-            <option value="inner" selected>INNER JOIN (Customers ∩ Orders)</option>
-            <option value="left">LEFT JOIN (All Customers + Orders)</option>
-            <option value="anti">LEFT ANTI-JOIN (Orders.id IS NULL → Zero-Order Customers)</option>
-            <option value="merge">MERGE INTO SCD2 (Expire changed row + Insert new current row)</option>
+            <option value="inner" selected>INNER JOIN (Matching keys in BOTH)</option>
+            <option value="left">LEFT JOIN (All Customers + matching Orders)</option>
+            <option value="right">RIGHT JOIN (All Orders + matching Customers)</option>
+            <option value="full">FULL OUTER JOIN (All Customers + All Orders)</option>
+            <option value="anti">LEFT ANTI-JOIN (Zero-Order Customers)</option>
+            <option value="merge">MERGE INTO SCD2 (Upsert history)</option>
           </select>
         </div>
         <div id="joinStage" class="card"></div>
@@ -97,8 +128,8 @@
 
       <div id="ch4" class="panel">
         <div class="sec-head">
-          <h2>4. 30-Min Sessionization Timeline (`LAG` → Flag → Running `SUM`)</h2>
-          <p>Slide the inactivity cutoff below to watch raw click events dynamically split into sessions (`06_analytics_case_studies`).</p>
+          <h2>3B. 30-Min Sessionization Timeline (<code>LAG</code> → Flag → Running <code>SUM</code>)</h2>
+          <p>Slide the inactivity cutoff to watch raw click events split into sessions.</p>
         </div>
         <div class="inline-controls">
           <span>Session Timeout Gap: <strong id="sessGapVal">30 min</strong></span>
@@ -109,10 +140,23 @@
       </div>
     </section>
 
+    <section id="chBqPub" class="panel section">
+      <div class="sec-head row-between">
+        <div>
+          <h2>4. Copy-Paste Public BigQuery Datasets (<code>bigquery-public-data.*</code>)</h2>
+          <p>Ready-to-run GoogleSQL queries against Google Cloud’s free public datasets—paste directly into the BigQuery Console!</p>
+        </div>
+        <div id="bqPubTabs" class="seg-buttons"></div>
+      </div>
+      <div class="two-col">
+        <pre id="bqPubSql" class="term"></pre>
+        <div id="bqPubPreview"></div>
+      </div>
+    </section>
+
     <section id="chMods" class="section panel">
       <div class="sec-head">
-        <h2>5. All 7 SQL &amp; BigQuery Modules (Visual `.md` Guides + `sqlfluff` + DuckDB)</h2>
-        <p>Click any folder card below to inspect segmented visual Markdown guides alongside executable `.sql` queries on GitHub.</p>
+        <h2>5. Segmented SQL &amp; BigQuery Handbooks + Verified Scripts (Click to Open on GitHub)</h2>
       </div>
       <div id="modGrid" class="card-grid"></div>
     </section>
@@ -121,6 +165,6 @@
   <footer class="wrap footer">
     <span>Built from <a href="https://github.com/amirthaganeshp/sql-bigquery-analytics-lab" target="_blank" rel="noopener">sql-bigquery-analytics-lab</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
-  <script src="app.js?v=20261215" defer></script>
+  <script src="app.js?v=20261219" defer></script>
 </body>
 </html>
